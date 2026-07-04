@@ -1,0 +1,303 @@
+/* Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+/* ---------------------- */
+/* APP */
+/* ---------------------- */
+
+.app {
+  min-height: 100vh;
+}
+
+/* ---------------------- */
+/* HERO */
+/* ---------------------- */
+
+.hero {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  padding: 60px 8%;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  box-shadow: 0 12px 35px rgba(79, 70, 229, 0.35);
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 8px 18px;
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+  opacity: .9;
+}
+
+/* ---------------------- */
+/* DASHBOARD */
+/* ---------------------- */
+
+.dashboard {
+  max-width: 1400px;
+  margin: -40px auto 40px;
+  padding: 0 40px;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+/* ---------------------- */
+/* CARD */
+/* ---------------------- */
+
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.08);
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 45px rgba(0,0,0,.12);
+}
+
+.card-header {
+  margin-bottom: 24px;
+}
+
+.card-header h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.card-header p {
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* ---------------------- */
+/* FORM */
+/* ---------------------- */
+
+.notification-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #374151;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  outline: none;
+  transition: .25s;
+  background: white;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79,70,229,.15);
+}
+
+/* ---------------------- */
+/* BUTTON */
+/* ---------------------- */
+
+.send-btn {
+  margin-top: 12px;
+  height: 56px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: linear-gradient(135deg,#4f46e5,#6366f1);
+
+  color: white;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: .25s;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(79,70,229,.35);
+}
+
+.send-btn:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+/* ---------------------- */
+/* LOADER */
+/* ---------------------- */
+
+.loader {
+  width: 18px;
+  height: 18px;
+
+  border: 3px solid rgba(255,255,255,.35);
+  border-top: 3px solid white;
+
+  border-radius: 50%;
+
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+/* ---------------------- */
+/* STATUS */
+/* ---------------------- */
+
+.status {
+  max-width: 1400px;
+  margin: 0 auto 40px;
+  padding: 16px 24px;
+
+  border-radius: 14px;
+
+  font-weight: 600;
+  text-align: center;
+}
+
+.status.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status:not(.success):not(.error) {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* ---------------------- */
+/* SCROLLBAR */
+/* ---------------------- */
+
+textarea::-webkit-scrollbar {
+  width: 8px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 20px;
+}
+
+/* ---------------------- */
+/* RESPONSIVE */
+/* ---------------------- */
+
+@media (max-width: 992px) {
+
+  .dashboard {
+    grid-template-columns: 1fr;
+    margin-top: -20px;
+    padding: 0 20px;
+  }
+
+  .hero {
+    padding: 50px 20px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .card {
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .send-btn {
+    width: 100%;
+  }
+
+}

@@ -55,6 +55,10 @@ const server = http.createServer(async (req, res) => {
       const screen = payload.screen || 'screen1';
       const expoAccessToken = getExpoAccessToken();
 
+      console.log("Incoming payload:");
+      console.log(JSON.stringify(payload, null, 2));
+      console.log("Tokens received:", tokens);
+
       if (!tokens.length) {
         sendJson(res, 400, { error: 'At least one Expo push token is required.' });
         return;
@@ -86,6 +90,7 @@ const server = http.createServer(async (req, res) => {
       });
 
       const data = await response.json();
+      console.log(JSON.stringify(data, null, 2));
       if (!response.ok) {
         console.error('Expo push failed', data);
         throw new Error(data?.errors?.[0]?.message || 'Expo push request failed');

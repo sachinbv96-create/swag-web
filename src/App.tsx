@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
+import "./App.css";
 
 type FormState = {
   title: string;
@@ -48,8 +49,8 @@ function App() {
       window.localStorage.removeItem(STORAGE_KEY);
     }
 
-    if (!selectedToken && tokens[0]) {
-      setSelectedToken(tokens[0]);
+    if (!tokens.includes(selectedToken)) {
+      setSelectedToken(tokens[0] ?? '');
     }
   }, [selectedToken, tokens, tokensText]);
 
@@ -92,95 +93,192 @@ function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className="app">
+      {/* Hero */}
       <header className="hero">
-        <div>
-          <p className="eyebrow">Swag admin</p>
-          <h1>Send a push update in seconds.</h1>
-          <p className="hero-copy">
-            Manage Expo device tokens, craft a message, and route users to a specific app screen.
+        <div className="hero-content">
+          <div className="hero-badge">🚀 Swag Admin</div>
+
+          <h1>Push Notification Center</h1>
+
+          <p>
+            Manage Expo Push Tokens, create notification payloads and instantly
+            route users to any screen inside your application.
           </p>
         </div>
       </header>
 
-      <main className="layout">
-        <section className="panel">
-          <h2>Device tokens</h2>
-          <p className="panel-copy">
-            Paste one or more Expo push tokens. The app will send to the selected token by default.
-          </p>
-          <textarea
-            rows={8}
-            value={tokensText}
-            onChange={(event) => setTokensText(event.target.value)}
-            placeholder="ExponentPushToken[abc123]"
-          />
+      {/* Dashboard */}
+      <main className="dashboard">
 
-          <label className="field-label" htmlFor="token-select">
-            Target token
-          </label>
-          <select
-            id="token-select"
-            value={selectedToken}
-            onChange={(event) => setSelectedToken(event.target.value)}
-          >
-            {tokens.length === 0 ? (
-              <option value="">No tokens yet</option>
-            ) : (
-              tokens.map((token) => (
-                <option key={token} value={token}>
-                  {token}
-                </option>
-              ))
-            )}
-          </select>
+        {/* Device Tokens */}
+        <section className="card">
+          <div className="card-header">
+            <div>
+              <h2>📱 Device Tokens</h2>
+              <p>
+                Paste one or more Expo Push Tokens. Select a token before
+                sending the notification.
+              </p>
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label>Expo Push Tokens</label>
+
+            <textarea
+              rows={8}
+              value={tokensText}
+              onChange={(event) => setTokensText(event.target.value)}
+              placeholder="ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxxxx]"
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="token-select">
+              Target Device
+            </label>
+
+            <select
+              id="token-select"
+              value={selectedToken}
+              onChange={(event) =>
+                setSelectedToken(event.target.value)
+              }
+            >
+              {tokens.length === 0 ? (
+                <option value="">No tokens available</option>
+              ) : (
+                tokens.map((token) => (
+                  <option
+                    key={token}
+                    value={token}
+                  >
+                    {token}
+                  </option>
+                ))
+              )}
+            </select>
+          </div>
         </section>
 
-        <section className="panel">
-          <h2>Notification payload</h2>
-          <form onSubmit={handleSubmit}>
-            <label className="field-label" htmlFor="title">
-              Title
-            </label>
-            <input
-              id="title"
-              value={form.title}
-              onChange={(event) => setForm((current) => ({ ...current, title: event.target.value }))}
-            />
+        {/* Notification */}
+        <section className="card">
+          <div className="card-header">
+            <div>
+              <h2>🔔 Notification Payload</h2>
+              <p>
+                Configure the notification details and select the destination
+                screen.
+              </p>
+            </div>
+          </div>
 
-            <label className="field-label" htmlFor="body">
-              Message
-            </label>
-            <textarea
-              id="body"
-              rows={4}
-              value={form.body}
-              onChange={(event) => setForm((current) => ({ ...current, body: event.target.value }))}
-            />
+          <form
+            className="notification-form"
+            onSubmit={handleSubmit}
+          >
+            <div className="form-group">
+              <label htmlFor="title">
+                Notification Title
+              </label>
 
-            <label className="field-label" htmlFor="screen">
-              Target screen
-            </label>
-            <select
-              id="screen"
-              value={form.screen}
-              onChange={(event) => setForm((current) => ({ ...current, screen: event.target.value }))}
+              <input
+                id="title"
+                type="text"
+                placeholder="Enter title"
+                value={form.title}
+                onChange={(event) =>
+                  setForm((current) => ({
+                    ...current,
+                    title: event.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="body">
+                Notification Message
+              </label>
+
+              <textarea
+                id="body"
+                rows={5}
+                placeholder="Enter notification message"
+                value={form.body}
+                onChange={(event) =>
+                  setForm((current) => ({
+                    ...current,
+                    body: event.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="screen">
+                Navigate To
+              </label>
+
+              <select
+                id="screen"
+                value={form.screen}
+                onChange={(event) =>
+                  setForm((current) => ({
+                    ...current,
+                    screen: event.target.value,
+                  }))
+                }
+              >
+                {SCREEN_OPTIONS.map((option) => (
+                  <option
+                    key={option.value}
+                    value={option.value}
+                  >
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              className="send-btn"
+              disabled={isSending}
             >
-              {SCREEN_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-
-            <button type="submit" disabled={isSending}>
-              {isSending ? 'Sending…' : 'Send notification'}
+              {isSending ? (
+                <>
+                  <span className="loader"></span>
+                  Sending...
+                </>
+              ) : (
+                <>
+                  🚀 Send Notification
+                </>
+              )}
             </button>
           </form>
         </section>
       </main>
 
-      <p className="status">{status}</p>
+      {/* Status */}
+
+      {status && (
+        <div
+          className={`status ${
+            status.toLowerCase().includes("success")
+              ? "success"
+              : status.toLowerCase().includes("sent")
+              ? "success"
+              : status.toLowerCase().includes("error")
+              ? "error"
+              : ""
+          }`}
+        >
+          {status}
+        </div>
+      )}
     </div>
   );
 }
